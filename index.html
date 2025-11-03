@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utilitypump.fun</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'background': '#0D0E12',
+              'surface': '#171921',
+              'primary': '#4F46E5',
+              'primary-hover': '#4338CA',
+              'secondary': '#10B981',
+              'text-primary': '#F3F4F6',
+              'text-secondary': '#9CA3AF',
+              'border': '#2D3748',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              // For Toast Notifications
+              toastIn: {
+                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              toastOut: {
+                '0%': { opacity: '1', transform: 'translateY(0)' },
+                '100%': { opacity: '0', transform: 'translateY(20px)' },
+              },
+               // For new list items
+              slideInDown: {
+                '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              // For AI Text Streaming
+              blinkingCursor: {
+                '0%, 100%': { borderColor: 'transparent' },
+                '50%': { borderColor: '#4F46E5' },
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'toast-in': 'toastIn 0.3s ease-out forwards',
+              'toast-out': 'toastOut 0.3s ease-in forwards',
+              'slide-in-down': 'slideInDown 0.4s ease-out forwards',
+              'blinking-cursor': 'blinkingCursor 1s step-end infinite',
+            },
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0",
+    "d3": "https://aistudiocdn.com/d3@^7.9.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.547.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.4",
+    "dotenv": "https://aistudiocdn.com/dotenv@^17.2.3",
+    "@typescript-eslint/parser": "https://aistudiocdn.com/@typescript-eslint/parser@^8.46.2",
+    "@typescript-eslint/types": "https://aistudiocdn.com/@typescript-eslint/types@^8.46.2",
+    "tsup": "https://aistudiocdn.com/tsup@^8.5.0",
+    "eslint-plugin-react-refresh": "https://aistudiocdn.com/eslint-plugin-react-refresh@^0.4.24",
+    "@tanstack/react-query": "https://aistudiocdn.com/@tanstack/react-query@^5.90.5",
+    "@octokit/rest": "https://aistudiocdn.com/@octokit/rest@^22.0.0",
+    "eslint-plugin-react-hooks": "https://aistudiocdn.com/eslint-plugin-react-hooks@^7.0.0",
+    "globals": "https://aistudiocdn.com/globals@^16.4.0",
+    "react-toastify": "https://aistudiocdn.com/react-toastify@^11.0.5",
+    "tailwind-merge": "https://aistudiocdn.com/tailwind-merge@^3.3.1",
+    "lightweight-charts": "https://aistudiocdn.com/lightweight-charts@^5.0.9",
+    "@eslint/js": "https://aistudiocdn.com/@eslint/js@^9.38.0",
+    "three": "https://aistudiocdn.com/three@^0.180.0",
+    "react-intersection-observer": "https://aistudiocdn.com/react-intersection-observer@^9.16.0",
+    "typescript-eslint": "https://aistudiocdn.com/typescript-eslint@^8.46.2",
+    "react-hook-form": "https://aistudiocdn.com/react-hook-form@^7.65.0",
+    "@radix-ui/react-dialog": "https://aistudiocdn.com/@radix-ui/react-dialog@^1.1.15",
+    "@radix-ui/react-visually-hidden": "https://aistudiocdn.com/@radix-ui/react-visually-hidden@^1.2.3",
+    "numeral": "https://aistudiocdn.com/numeral@^2.0.6",
+    "@solana/web3.js": "https://aistudiocdn.com/@solana/web3.js@^1.98.4",
+    "@web3auth/sign-in-with-solana": "https://aistudiocdn.com/@web3auth/sign-in-with-solana@^5.0.0",
+    "clsx": "https://aistudiocdn.com/clsx@^2.1.1",
+    "dayjs/": "https://aistudiocdn.com/dayjs@^1.11.18/",
+    "dayjs": "https://aistudiocdn.com/dayjs@^1.11.18",
+    "zustand": "https://aistudiocdn.com/zustand@^5.0.8",
+    "react-helmet": "https://aistudiocdn.com/react-helmet@^6.1.0",
+    "@tanstack/react-table": "https://aistudiocdn.com/@tanstack/react-table@^8.21.3",
+    "url": "https://aistudiocdn.com/url@^0.11.4",
+    "vite-plugin-radar": "https://aistudiocdn.com/vite-plugin-radar@^0.10.1",
+    "react-router": "https://aistudiocdn.com/react-router@^7.9.4",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.0",
+    "@tailwindcss/vite": "https://aistudiocdn.com/@tailwindcss/vite@^4.1.16",
+    "vite": "https://aistudiocdn.com/vite@^7.1.12",
+    "drizzle-orm/": "https://aistudiocdn.com/drizzle-orm@^0.44.7/",
+    "drizzle-orm": "https://aistudiocdn.com/drizzle-orm@^0.44.7",
+    "axios": "https://aistudiocdn.com/axios@^1.12.2",
+    "hono/": "https://aistudiocdn.com/hono@^4.10.2/",
+    "hono": "https://aistudiocdn.com/hono@^4.10.2",
+    "pg": "https://aistudiocdn.com/pg@^8.16.3",
+    "react-helmet-async": "https://aistudiocdn.com/react-helmet-async@^2.0.5",
+    "lodash": "https://aistudiocdn.com/lodash@^4.17.21",
+    "ioredis": "https://aistudiocdn.com/ioredis@^5.8.2",
+    "crypto": "https://aistudiocdn.com/crypto@^1.0.1",
+    "zlib": "https://aistudiocdn.com/zlib@^1.0.5",
+    "socket.io": "https://aistudiocdn.com/socket.io@^4.8.1",
+    "nanoid": "https://aistudiocdn.com/nanoid@^5.1.6",
+    "sharp": "https://aistudiocdn.com/sharp@^0.34.4",
+    "moment": "https://aistudiocdn.com/moment@^2.30.1",
+    "zod": "https://aistudiocdn.com/zod@^4.1.12",
+    "@aws-sdk/client-s3": "https://aistudiocdn.com/@aws-sdk/client-s3@^3.916.0",
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "canvas-confetti": "https://aistudiocdn.com/canvas-confetti@^1.9.3",
+    "vite-plugin-node-polyfills": "https://aistudiocdn.com/vite-plugin-node-polyfills@^0.24.0",
+    "@solana/spl-token": "https://aistudiocdn.com/@solana/spl-token@^0.4.14",
+    "bs58": "https://aistudiocdn.com/bs58@^6.0.0",
+    "@langchain/openai": "https://aistudiocdn.com/@langchain/openai@^1.0.0",
+    "drizzle-kit": "https://aistudiocdn.com/drizzle-kit@^0.31.5",
+    "@docusaurus/types": "https://aistudiocdn.com/@docusaurus/types@^3.9.2",
+    "@docusaurus/types/": "https://aistudiocdn.com/@docusaurus/types@^3.9.2/",
+    "@noble/ed25519": "https://aistudiocdn.com/@noble/ed25519@^3.0.0",
+    "@solana/wallet-adapter-base": "https://aistudiocdn.com/@solana/wallet-adapter-base@^0.9.27",
+    "@coral-xyz/anchor/": "https://aistudiocdn.com/@coral-xyz/anchor@^0.32.1/",
+    "@coral-xyz/anchor": "https://aistudiocdn.com/@coral-xyz/anchor@^0.32.1",
+    "tweetnacl": "https://aistudiocdn.com/tweetnacl@^1.0.3",
+    "@raydium-io/raydium-sdk-v2": "https://aistudiocdn.com/@raydium-io/raydium-sdk-v2@^0.2.30-alpha",
+    "random-animal-name": "https://aistudiocdn.com/random-animal-name@^0.1.1",
+    "node-fetch": "https://aistudiocdn.com/node-fetch@^3.3.2",
+    "generic-pool": "https://aistudiocdn.com/generic-pool@^3.9.0",
+    "bn.js": "https://aistudiocdn.com/bn.js@^5.2.2",
+    "dotenv-flow": "https://aistudiocdn.com/dotenv-flow@^4.1.0",
+    "vite-plugin-compression": "https://aistudiocdn.com/vite-plugin-compression@^0.5.1",
+    "cannon-es": "https://aistudiocdn.com/cannon-es@^0.20.0",
+    "react-tooltip/": "https://aistudiocdn.com/react-tooltip@^5.30.0/",
+    "react-tooltip": "https://aistudiocdn.com/react-tooltip@^5.30.0",
+    "ngrok": "https://aistudiocdn.com/ngrok@^5.0.0-beta.2",
+    "localtunnel": "https://aistudiocdn.com/localtunnel@^2.0.2",
+    "@docusaurus/preset-classic": "https://aistudiocdn.com/@docusaurus/preset-classic@^3.9.2",
+    "vite-plugin-sitemap": "https://aistudiocdn.com/vite-plugin-sitemap@^0.8.2",
+    "p-queue": "https://aistudiocdn.com/p-queue@^9.0.0",
+    "@noble/hashes/": "https://aistudiocdn.com/@noble/hashes@^2.0.1/",
+    "@uidotdev/usehooks": "https://aistudiocdn.com/@uidotdev/usehooks@^2.4.1",
+    "@docusaurus/plugin-content-docs": "https://aistudiocdn.com/@docusaurus/plugin-content-docs@^3.9.2",
+    "prism-react-renderer": "https://aistudiocdn.com/prism-react-renderer@^2.4.1",
+    "yaml": "https://aistudiocdn.com/yaml@^2.8.1",
+    "docusaurus-plugin-openapi-docs": "https://aistudiocdn.com/docusaurus-plugin-openapi-docs@^4.5.1",
+    "hono-rate-limiter": "https://aistudiocdn.com/hono-rate-limiter@^0.4.2",
+    "@solana/wallet-adapter-react-ui/": "https://aistudiocdn.com/@solana/wallet-adapter-react-ui@^0.9.39/",
+    "@solana/wallet-adapter-react-ui": "https://aistudiocdn.com/@solana/wallet-adapter-react-ui@^0.9.39",
+    "@solana/wallet-adapter-wallets": "https://aistudiocdn.com/@solana/wallet-adapter-wallets@^0.19.37",
+    "@pythnetwork/client": "https://aistudiocdn.com/@pythnetwork/client@^2.22.1",
+    "@codex-data/sdk/": "https://aistudiocdn.com/@codex-data/sdk@^1.0.36/",
+    "@codex-data/sdk": "https://aistudiocdn.com/@codex-data/sdk@^1.0.36",
+    "@solana/wallet-adapter-react": "https://aistudiocdn.com/@solana/wallet-adapter-react@^0.15.39",
+    "@metaplex-foundation/mpl-token-metadata": "https://aistudiocdn.com/@metaplex-foundation/mpl-token-metadata@^3.4.0",
+    "@metaplex-foundation/umi": "https://aistudiocdn.com/@metaplex-foundation/umi@^1.4.1",
+    "@metaplex-foundation/umi-bundle-defaults": "https://aistudiocdn.com/@metaplex-foundation/umi-bundle-defaults@^1.4.1",
+    "@tsndr/cloudflare-worker-jwt": "https://aistudiocdn.com/@tsndr/cloudflare-worker-jwt@^3.2.0",
+    "@fal-ai/client": "https://aistudiocdn.com/@fal-ai/client@^1.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background text-text-primary">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
